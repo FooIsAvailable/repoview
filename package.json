@@ -1,0 +1,20 @@
+{
+  "name": "repoview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @repoview/api\" \"npm run dev -w @repoview/web\"",
+    "build": "npm run build -w @repoview/git-model && npm run build -w @repoview/api && npm run build -w @repoview/web",
+    "test": "npm run build -w @repoview/git-model && npm run test -w @repoview/git-model && npm run test -w @repoview/api",
+    "lint": "npm run typecheck -w @repoview/git-model && npm run typecheck -w @repoview/api && npm run typecheck -w @repoview/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
